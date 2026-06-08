@@ -1,0 +1,14 @@
+<main>
+      <!-- Transform the company name to title-case and
+       transform the purchasedOn date to a locale-formatted string -->
+      <h1>Purchases from {{ company | titlecase }} on {{ purchasedOn | date }}</h1>
+      <!-- Transform the amount to a currency-formatted string -->
+      <p>Total: {{ amount | currency:'INR':'symbol':'1.2-2':'en-IN' }}</p>
+      <ul>
+        <li *ngFor="let user of users | async">
+            {{ user.name }} - {{ user.age }}
+
+        </li>
+      </ul>
+      <h3>{{name|prefix}}</h3>
+    </main>

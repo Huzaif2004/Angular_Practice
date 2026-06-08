@@ -1,0 +1,8 @@
+<div class="container mt-3 ">
+    <h1 class="text-primary">Parent Component</h1>
+   
+     <input type="text" [(ngModel)]="name">
+     <div class="h5">{{name}}</div>
+     <div class="d">{{msg}}</div>
+      <app-child [name]="name" (msgEvent)="receiveUpdates($event)"></app-child>
+</div>

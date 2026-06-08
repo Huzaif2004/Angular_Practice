@@ -1,0 +1,37 @@
+<h1>View</h1>
+<div class="container">
+    @if(n>10){
+        <h1>{{n}} is greater than 10</h1>
+    }
+    @else if(n===10){
+        <h1>{{n}} is equal to 10</h1>
+    }
+    @else {
+        <h1>{{n}} is lesser than 10</h1>
+    }
+</div>
+<div class="container">
+    <button (click)="increment()">Increment</button>
+    <button (click)="decrement()">Decrement</button>
+</div>
+<div class="container">
+    @for(s of students;track $index;let i=$index){
+        <li>{{i}}-{{s.name}}-{{s.age}}</li>
+        
+    }
+</div>
+<div class="container">
+    <button (click)="filterValues()">Filter</button>
+    @if(filtered){
+        <h1>{{filtered}}</h1>
+    }
+    <button (click)="mapValues()">Transform</button>
+    @if(squares){
+        <h1>{{squares}}</h1>
+    }
+    <button (click)="print()">Print</button>
+    <button (click)="reduceNumbers()">Reduce</button>
+    @if(sum){
+        <h1>{{sum}}</h1>
+    }
+</div>

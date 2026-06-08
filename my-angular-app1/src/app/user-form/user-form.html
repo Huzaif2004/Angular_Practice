@@ -1,0 +1,38 @@
+<div class="container">
+    <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)" class="user-form">
+  <div class="mb-3">
+    <label for="exampleuserName" class="form-label">User Name</label>
+    <input type="text"  name="username" ngModel class="form-control" id="exampleuserName" aria-describedby="emailHelp" required #username="ngModel">
+    <div class="text-danger" *ngIf="username.invalid && username.touched">
+               Username is required
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input type="email" name="email" ngModel class="form-control" required email #email="ngModel" id="email">
+    <!-- HTML validation is disabled default when working with angular forms since it is defined as <form novalidate>,so angular has it's own form validation. 
+        That's why email is requird after required keytword though type="email" is defined -->
+    <div class="text-danger mt-1" *ngIf="email.invalid && email.touched">
+        <div *ngIf="email.errors?.['required']">
+            Email is required
+
+        </div>
+        <div *ngIf="email.errors?.['email']">
+            Email is invalid
+        </div>
+    </div>
+  </div>
+
+  
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</div>
+<div *ngIf="submittedForm">
+    <p>{{submittedForm.username}}</p>
+    <p>{{submittedForm.email}}</p>
+    
+
+</div>
+<div *ngIf="username">
+    <p>{{username}}</p>
+</div>

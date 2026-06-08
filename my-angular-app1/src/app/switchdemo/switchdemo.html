@@ -1,0 +1,16 @@
+<h1>Switch</h1>
+<div class="container">
+    <input type="text" placeholder="Enter the text colour"     [(ngModel)]="color">
+    <br>
+    <input   class="mt-3" placeholder="Enter the background colour" type="text" [(ngModel)]="background_color">
+    <div [ngSwitch]="color">
+        <h2 *ngSwitchCase="'green'" class="text-success">Green</h2>
+        <h2 *ngSwitchCase="'red'" class="text-danger">Red</h2>
+        <h2 *ngSwitchDefault class="text-secondary">Unknown Colour</h2>
+    </div>
+    <div class="container">
+        <p [ngStyle]="{'color':color,'background-color':background_color}">
+            Hello Everyone
+        </p>
+    </div>
+</div>

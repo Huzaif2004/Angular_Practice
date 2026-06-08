@@ -1,0 +1,20 @@
+<h6>Today is {{today}}</h6>
+<h6>Today is {{today|date}}</h6>
+<h6>Today is {{today|date|uppercase}}</h6>
+
+<h6>{{name | uppercase}}</h6>
+<h6>{{name | lowercase}}</h6>
+<h6>{{topic | titlecase}}</h6>
+<h6>{{amount|currency}}</h6>
+<h6>{{amount|currency:"INR":'symbol':'4.2-4'}}</h6>
+<h6>{{user}}</h6>
+<h6>{{user|json}}</h6>
+
+<ul *ngIf="todos| async as todos;else loading">
+    <li *ngFor="let todo of todos">
+        {{todo.title}}
+    </li>
+</ul>
+<ng-template #loading>
+   <p class="text-danger">Loading!</p>
+</ng-template>

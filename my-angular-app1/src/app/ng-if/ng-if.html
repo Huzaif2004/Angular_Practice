@@ -1,0 +1,9 @@
+<div class="container mt-3">
+    <h3 *ngIf="isLoggedIn; else loggedOut">Welcome!</h3>
+    <ng-template #loggedOut>
+        <p>Login first</p>
+    </ng-template>
+    <hr>
+    <input type="text" [(ngModel)]="msg" >
+    <p *ngIf="msg">You entered {{msg}} </p>
+</div>
